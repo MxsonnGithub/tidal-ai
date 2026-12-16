@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDAL AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;padding:25px 20px;
+}
+header{display:flex;align-items:center;gap:10px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-2px}
+.logo span{color:#00d9a5}
+.tag{color:#888;font-size:12px;margin-left:auto}
+h1{font-size:36px;line-height:1.1;margin-top:65px}
+h1 span{color:#00d9a5}
+.sub{color:#999;line-height:1.6}
+.panel{
+ background:#151515;border:1px solid #292929;
+ border-radius:18px;padding:18px;margin-top:30px
+}
+label{font-size:14px;font-weight:bold}
+textarea{
+ width:100%;height:115px;margin-top:15px;
+ background:#222;color:white;border:1px solid #333;
+ border-radius:12px;padding:14px;font-size:15px;
+ resize:none;outline:none
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.chip{
+ background:#252525;border:1px solid #383838;
+ color:white;padding:10px 13px;border-radius:30px;
+ font-size:12px
+}
+button{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:#00d9a5;color:#00150f;font-weight:bold;
+ font-size:15px;margin-top:20px
+}
+.section{margin-top:35px;font-size:19px;font-weight:bold}
+.track{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 0;border-bottom:1px solid #252525
+}
+.art{
+ width:48px;height:48px;border-radius:8px;
+ background:linear-gradient(135deg,#174b43,#111);
+ display:grid;place-items:center;font-size:20px
+}
+.track small{display:block;color:#888;margin-top:5px}
+.status{color:#888;font-size:12px;margin-top:15px}
+footer{color:#555;text-align:center;font-size:11px;margin-top:50px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">TIDAL<span>AI</span></div>
+ <div class="tag">YOUR AI MUSIC STUDIO</div>
+</header>
+
+<h1>Your music.<br><span>Your vibe.</span></h1>
+<p class="sub">Tell AI what you want to hear. Let it build your next favorite playlist.</p>
+
+<div class="panel">
+ <label>DESCRIBE YOUR PLAYLIST</label>
+ <textarea id="prompt" placeholder="Example: Make me a 2010s nostalgia playlist with The Weeknd, Drake and massive hits..."></textarea>
+
+ <div class="chips">
+  <button class="chip" onclick="add('Late night vibes')">🌙 Late night</button>
+  <button class="chip" onclick="add('Gym hype music')">💪 Gym</button>
+  <button class="chip" onclick="add('2010s nostalgia')">📼 2010s</button>
+  <button class="chip" onclick="add('Chill music')">☁️ Chill</button>
+ </div>
+
+ <button onclick="generate()">✦ GENERATE PLAYLIST</button>
+ <div class="status" id="status">AI playlist generation is being set up.</div>
+</div>
+
+<div class="section">How it works</div>
+<div class="track">
+ <div class="art">✦</div>
+ <div>Describe your vibe<small>Tell AI what you're feeling.</small></div>
+</div>
+<div class="track">
+ <div class="art">♫</div>
+ <div>Discover your music<small>Find matching songs.</small></div>
+</div>
+<div class="track">
+ <div class="art">▶</div>
+ <div>Create in TIDAL<small>Save your playlist to your account.</small></div>
+</div>
+
+<footer>TIDAL AI · UNOFFICIAL EXPERIMENTAL PROJECT</footer>
+
+<script>
+function add(value){
+ document.getElementById('prompt').value +=
+ (document.getElementById('prompt').value ? ', ' : '') + value;
+}
+function generate(){
+ const p=document.getElementById('prompt').value.trim();
+ const s=document.getElementById('status');
+ if(!p){s.textContent='Tell us what kind of playlist you want first!';return;}
+ s.textContent='Your prompt is ready! AI connection is coming next.';
+}
+</script>
+</body>
+</html>
